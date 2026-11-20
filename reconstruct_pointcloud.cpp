@@ -243,6 +243,8 @@ cout << "重投影可视化图片保存至："
         cerr << "警告：格雷码组数 和 棋盘标定图数量不一致！" << frame_cnt << " vs " << cam_img_paths.size() << "\n";
     }
 
+    
+
     for (int f = 0; f < frame_cnt; f++)
     {
         vector<cv::Mat> lev_f, lev_inv_f;
@@ -257,6 +259,7 @@ cout << "重投影可视化图片保存至："
         cv::Mat idx_lev = decodeGrayCode(lev_f, lev_inv_f, gray2idx, BIT_NUM, USE_INV_PATTERN, GLOBAL_THRESHOLD, H_calib, W_calib);
         cv::Mat idx_vert = decodeGrayCode(vert_f, vert_inv_f, gray2idx, BIT_NUM, USE_INV_PATTERN, GLOBAL_THRESHOLD, H_calib, W_calib);
 
+        
         if (f >= cam_img_paths.size())
         {
             cout << "第" << f << "组格雷码：无对应棋盘图，跳过\n";
@@ -280,6 +283,8 @@ cout << "重投影可视化图片保存至："
         {
             float u_proj = getSubPixValue(idx_lev, p.x, p.y);
             float v_proj = getSubPixValue(idx_vert, p.x, p.y);
+            std::cout << "u_proj = " << u_proj
+          << ", v_proj = " << v_proj << std::endl;
             if (u_proj < 0 || v_proj < 0)
             {
                 all_valid = false;
@@ -452,6 +457,7 @@ bool runRecon(
 // ===================== 主函数：在这里选择执行标定 / 重建 =====================
 int main()
 {
+
     // ========== 【全局共用参数】标定和重建必须一致 ==========
     const int BIT_NUM = 10;
     const bool USE_INV_PATTERN = true;
@@ -460,6 +466,22 @@ int main()
     float square_size = 20.0f;
     cv::Size cam_img_size(2448, 2048);
     cv::Size proj_img_size(912, 1140);
+
+    vector<cv::Mat> pat;
+    int H = 1140;
+    if(nbit==7)
+    {
+        auto code7 = gen_gray_7bit();
+       // cout << "7bitsize:" << code7.size() << endl;
+        pat = gray_codes_to_patterns(code7, 1140,nbit);
+    }
+    else {
+        
+        auto code10 = gen_gray_10bit();
+     //   cout << "10bitsize:" << code10.size() << endl;
+        pat = gray_codes_to_patterns(code10, 1140, nbit);
+    }
+    
 
     // ========== 【标定路径】 ==========
     string calib_cam_dir     = "D:/fpp_project/str_light_gray/calib_img";
