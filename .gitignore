@@ -1,0 +1,19 @@
+# 编译产物
+build/
+cmake-build-*/
+*.exe
+*.dll
+*.obj
+*.o
+*.pdb
+*.lib
+*.a
+
+# VS Code（Visual Studio Code，代码编辑器）配置
+.vscode/
+.idea/
+
+# 图像、测试数据（你的格雷码拍摄图片，不要进版本库）
+*.bmp
+*.png
+*.jpg

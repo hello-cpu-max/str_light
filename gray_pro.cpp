@@ -114,11 +114,6 @@ vector<Mat> gray_codes_to_patterns(const vector<uint16_t>& codes, int height, in
         code_at_x[x] = curr;
     }
 
-    for(int x = 0; x < code_at_x.size(); x++)
-{
-    cout << "x=" << x << " , code = " << code_at_x[x] << " , binary = " << bitset<10>(code_at_x[x]) << endl;
-}
-
     vector<Mat> patterns;
 
 // ========== 竖直格雷码（u_p）==========
@@ -142,27 +137,10 @@ for(int bit = 0; bit < n; bit++)
     patterns.push_back(pat_inv);
 }
 
-// ========== 水平格雷码（v_p）==========
-for(int bit = 0; bit < n; bit++)
-{
-    Mat pat(height, w, CV_8UC1, Scalar(0));
-    Mat pat_inv(height, w, CV_8UC1, Scalar(0));
-    pat.row(0).setTo(0);
-    pat_inv.row(0).setTo(255);
-    for(int y = 0; y < height - 1; y++)
-    {
-        uint8_t val = ((code_at_x[(y)%1024] >> bit) & 1) ? 255 : 0;
-        pat.row(y+1).setTo(val);
-    }
-    patterns.push_back(pat);
-    for(int y = 0; y < height - 1; y++)
-    {
-        uint8_t val = ((code_at_x[(y)%1024] >> bit) & 1) ? 0 : 255;
-        pat_inv.row(y+1).setTo(val);
-    }
-    patterns.push_back(pat_inv);
-}
-cout << "x="  << endl;
+// 【已移除水平格雷码（v_p）图案生成】
+// 原因：投影仪高度 1140 > 10bit 码字周期 1024，水平方向码字重复，
+//       无法无歧义解码；现改用仅竖直格雷码 + 射线-平面相交法重建，
+//       不再需要水平图案。patterns 只含 n 组「竖直原图 + 反相图」，共 2*n 张。
     return patterns;
 }
 
