@@ -38,3 +38,11 @@ reconstruct_pointcloud.cpp
 # target_link_libraries(gray_code_verify ${OpenCV_LIBS})
 #target_link_libraries(sine_fringe_gen ${OpenCV_LIBS})
 target_link_libraries(cam_proj_calib  ${OpenCV_LIBS})
+
+# 点云后处理：粗包围盒/低高度采样拟合台面，按点到平面距离保留金属薄片
+add_executable(pointcloud_postprocess
+pointcloud_postprocess_main.cpp
+pointcloud_postprocess.cpp
+pointcloud_postprocess.h
+)
+target_link_libraries(pointcloud_postprocess ${OpenCV_LIBS})
